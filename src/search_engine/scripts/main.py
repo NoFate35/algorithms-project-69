@@ -12,7 +12,7 @@ def main() -> None:
     word_for_search = sys.argv[1]
 
 
-    print(engine(docs, word_for_search))
+    print(search(docs, word_for_search))
 
 
 if __name__ == "__main__":
