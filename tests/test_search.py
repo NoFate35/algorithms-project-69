@@ -2,12 +2,23 @@ import pytest
 
 from search_engine.search_engine import search
 
+@pytest.fixture
+def doc1():
+    doc1 = "I can't shoot straight unless I've had a pint!"
+    return doc1
 
 @pytest.fixture
-def docs():
-    doc1 = "I can't shoot straight unless I've had a pint!"
+def doc2():
     doc2 = "Don't shoot shoot shoot that thing at me."
+    return doc2
+
+@pytest.fixture
+def doc3():
     doc3 = "I'm your shooter."
+    return doc3
+
+@pytest.fixture
+def docs(doc1, doc2, doc3):
     docs = [
         {'id': 'doc1', 'text': doc1},
         {'id': 'doc2', 'text': doc2},
@@ -18,3 +29,10 @@ def docs():
 def test_search(docs):
     assert search(docs, 'shoot') == ['doc1', 'doc2']
     assert search([], 'shoot') == []
+
+def test_searc_re(doc1):
+    docs = [{'id': 'doc1', 'text': doc1}]
+    assert search(docs, 'pint') == ['doc1']
+    assert search(docs, 'pint!') == ['doc1']
+    assert search(docs, "can't") == ['doc1']
+    assert search(docs, 'can') == []
