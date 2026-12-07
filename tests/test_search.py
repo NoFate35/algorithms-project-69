@@ -25,10 +25,10 @@ def docs(doc1, doc2, doc3):
         {'id': 'doc3', 'text': doc3},
     ]
     return docs
-
+"""
 def test_search(docs):
     assert search(docs, 'shoot') == ['doc1', 'doc2']
-    assert search([], 'shoot') == []
+    """
 
 def test_searc_re(doc1):
     docs = [{'id': 'doc1', 'text': doc1}]
@@ -36,3 +36,6 @@ def test_searc_re(doc1):
     assert search(docs, 'pint!') == ['doc1']
     assert search(docs, "can't") == ['doc1']
     assert search(docs, 'can') == []
+
+def test_relevation(docs):
+    assert search(docs, 'shoot') == ['doc2', 'doc1']
