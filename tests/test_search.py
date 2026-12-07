@@ -39,3 +39,7 @@ def test_searc_re(doc1):
 
 def test_relevation(docs):
     assert search(docs, 'shoot') == ['doc2', 'doc1']
+
+def test_unclear_search(docs):
+	result = search(docs, 'shoot at me')
+    assert result == ['doc2', 'doc1']
